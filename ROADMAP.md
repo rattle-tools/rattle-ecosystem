@@ -20,7 +20,7 @@ The seven earlier rattle-tools repositories are read-only for this work. The new
 | 6 | rattle-toml | High | – | no date-times, no serializer; `toml-test` suite not run | parses TOML documents; rejects invalid ones | implemented, 68 checks |
 | 6 | rattle-log | High | – | formatting only; no sinks | no raw control characters in lines; secrets redacted | implemented, 20 checks (tested, not proved) |
 | 6 | rattle-regex | Medium | – | byte semantics; no captures, backrefs, lookaround | linear-time matching, limits enforced | implemented, 133 checks; a real bug found by tests and fixed |
-| 7 | rattle-http | Medium | std net, `#[unconfined]` | **message layer only**: no sockets/client/server/TLS | strict parser, smuggling cases, limits | parser + response builder, 43 checks; I/O layer **not started** |
+| 7 | rattle-http | Medium | std net, `#[unconfined]` | sequential blocking server, no TLS, no keep-alive, no concurrency | strict parsers, smuggling cases, limits, loopback round trip | request/response parsers, builder, blocking server and client; 70 checks incl. loopback; nothing proved beyond memory safety |
 | 8 | rattle-crypto | Medium-hard | – | not audited; constant-time not proved or measured | published vectors | SHA-256 + HMAC, 20 checks vs NIST/RFC vectors; nothing else |
 | 9 | rattle-core, rattle-web, rattle-db, rattle-security, rattle-runtime, rattle-boot | Depends on 5-8; should stay explicit (no reflection) | the above | only features the compiler supports; DB drivers need FFI/foreign assumptions | each is introduced only when its foundations exist and pass | **not started**; deliberately deferred |
 
